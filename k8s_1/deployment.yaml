@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fenrir
+  labels:
+    desc: fenrir-app-deployment
+spec:
+  selector:
+    matchLabels:
+      app: fenrir
+  template:
+    metadata:
+      labels:
+        app: fenrir
+    spec:
+      containers:
+      - name: fenrir-main
+        image: docker.io/krishnayadav010892/fenrir:latest
+        resources:
+        ports:
+        - containerPort: 8000
+        env:
+        - name: tree
+          value: good

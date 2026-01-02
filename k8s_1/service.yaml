@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fenrir
+spec:
+  selector:
+    app: fenrir
+  ports:
+  - port: 8000
+    targetPort: 80
